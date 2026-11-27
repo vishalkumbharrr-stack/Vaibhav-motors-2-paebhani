@@ -1,0 +1,119 @@
+.navbar { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  
+  /* इथे बदल केला आहे - वरचं पॅडिंग वाढवलं आहे जेणेकरून नॅव्हबार खाली येईल */
+  padding: 1.5rem 5%; 
+  
+  background: transparent; 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  z-index: 1000; 
+  transition: transform 0.4s ease-in-out, background 0.4s ease, padding 0.4s ease; 
+}
+
+.navbar.hide {
+  transform: translateY(-100%);
+}
+
+/* स्क्रोल केल्यावर नॅव्हबार थोडा आकसावा म्हणून इथे पॅडिंग थोडं कमी ठेवलं आहे */
+.navbar.scrolled {
+  padding: 0.8rem 5%; 
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* लोगो आणि मजकूर */
+.nav-logo { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  text-decoration: none; 
+}
+
+/* लोगो आणि मजकूर */
+.nav-logo { 
+  display: flex; 
+  align-items: center; 
+  gap: 15px; /* लोगो आणि मजकुरामधील अंतर थोडं वाढवलं */
+  text-decoration: none; 
+}
+
+.nav-logo-img {
+  height: 35px; /* साईज 80px वरून 55px केली आहे */
+  width: auto;
+  object-fit: contain; 
+  margin-top: 0; /* जुने निगेटिव्ह मार्जिन काढून टाकले आहे */
+  margin-bottom: 0; 
+}
+
+.nav-logo h2 { 
+  font-size: 01.7rem; /* मजकूराचा साईज पण थोडा वाढवला जेणेकरून तो लोगोशी मॅच होईल */
+  font-weight: 800; 
+  letter-spacing: 1px; 
+  color: #fff;
+  margin: 0;
+  white-space: nowrap; 
+}
+
+.nav-logo span { 
+  color: var(--primary-red); 
+}
+
+/* मधल्या लिंक्स */
+.nav-links { 
+  display: flex; 
+  list-style: none; 
+  gap: 2.5rem; 
+  margin: 0; 
+  padding: 0; 
+}
+
+.nav-links a { 
+  color: var(--text-main); 
+  text-decoration: none; 
+  font-size: 0.95rem; 
+  font-weight: 500; 
+  transition: color 0.3s ease; 
+}
+
+.nav-links a:hover { 
+  color: var(--primary-red); 
+}
+
+/* उजवीकडचे बटन्स */
+.nav-actions { 
+  display: flex; 
+  align-items: center; 
+  gap: 1.5rem; 
+}
+
+.nav-btn { 
+  padding: 0.6rem 1.5rem; 
+  font-size: 0.9rem; 
+}
+
+.nav-wa { 
+  color: #25D366; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  transition: transform 0.3s ease; 
+}
+
+.nav-wa:hover { 
+  transform: scale(1.1); 
+}
+
+/* मोबाईलसाठी */
+@media (max-width: 1100px) { 
+  .nav-links { 
+    display: none; 
+  } 
+  .nav-logo-img { height: 45px; } /* मोबाईलवर अजून लहान */
+  .nav-logo h2 { font-size: 1.4rem; }
+}

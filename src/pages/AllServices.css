@@ -1,0 +1,48 @@
+.all-services-page {
+  background: var(--bg-color);
+  min-height: 100vh;
+  padding-top: 100px; /* नॅव्हबारसाठी जागा */
+}
+
+.all-services-container {
+  padding: 3rem 5%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.back-btn {
+  align-self: flex-start;
+  color: var(--primary-red);
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+/* इथे तुमचे जुने ग्रिडचे स्टाईल वापरले आहे */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+/* कार्ड स्टाईल (तुमच्या Services.css सारखंच) */
+.service-card { position: relative; width: 100%; height: 220px; background-color: var(--surface-color); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s ease; }
+.service-card:hover { border-color: var(--primary-red); box-shadow: 0 10px 20px rgba(230, 0, 0, 0.2); }
+.service-card__img { width: 100%; height: 100%; }
+.service-card__img img { width: 100%; height: 100%; object-fit: cover; }
+.service-card__name { position: absolute; left: 0; bottom: -4rem; width: 100%; height: 4rem; background-color: var(--primary-red); display: flex; align-items: center; justify-content: center; transition: bottom 0.4s ease; z-index: 10; padding: 0 10px; }
+.service-card__name p { color: #fff; font-weight: 600; font-size: 0.95rem; text-align: center; margin: 0; text-transform: uppercase; }
+.service-card:hover .service-card__name { bottom: 0; }

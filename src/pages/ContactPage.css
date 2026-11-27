@@ -1,0 +1,8 @@
+.contact-page-wrapper {
+  background: var(--bg-color);
+  min-height: 100vh;
+}
+
+.contact-page-content {
+  padding-top: 80px; /* नॅव्हबारसाठी जागा */
+}
