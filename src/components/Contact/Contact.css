@@ -1,16 +1,162 @@
-.contact { padding: 5rem 5%; background: var(--bg-color); }
-.contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-.contact-form { background: var(--surface-color); padding: 3rem; border-radius: 12px; border: 1px solid var(--border-color); }
-.contact-form h3 { margin-bottom: 1.5rem; font-size: 1.8rem; color: white; }
-.contact-form form { display: flex; flex-direction: column; gap: 1.2rem; }
-.contact-form input, .contact-form select { padding: 1rem; background: var(--bg-color); border: 1px solid #444; border-radius: 8px; color: white; font-size: 1rem; }
-.contact-form input:focus, .contact-form select:focus { outline: none; border-color: var(--primary-red); }
-.info-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 2rem; }
-.info-item span { font-size: 1.8rem; background: var(--surface-color); padding: 0.5rem; border-radius: 50%; }
-.info-item p { color: var(--text-muted); line-height: 1.6; font-size: 1.1rem; }
+.contact { 
+  padding: 5rem 5%; 
+  background: var(--bg-color); 
+}
+
+.contact-container { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 4rem; 
+  align-items: start; 
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contact-form { 
+  background: var(--surface-color); 
+  padding: 3rem; 
+  border-radius: 12px; 
+  border: 1px solid var(--border-color); 
+}
+
+.contact-form h3 { 
+  margin-bottom: 1.5rem; 
+  font-size: 1.8rem; 
+  color: white; 
+  text-align: center;
+}
+
+.contact-form form { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 1.2rem; 
+}
+
+/* इनपुट फील्ड्स */
+.contact-form input, 
+.contact-form select { 
+  padding: 1rem; 
+  background: var(--bg-color); 
+  border: 1px solid #444; 
+  border-radius: 8px; 
+  color: white; 
+  font-size: 1rem; 
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus, 
+.contact-form select:focus { 
+  outline: none; 
+  border-color: var(--primary-red); 
+}
+
+/* प्लेसहोल्डरचा रंग */
+.contact-form input::placeholder { 
+  color: #888; 
+}
+
+/* सेलेक्ट बॉक्स मधले ऑप्शन्स (ड्रॉपडाऊन) डार्क दिसण्यासाठी */
+.contact-form select option {
+  background: var(--surface-color);
+  color: white;
+}
+
+/* ========================================= */
+/* कॅलेंडर आयकॉन (Date Input) */
+/* ========================================= */
+input[type="date"] {
+  color: white;
+  cursor: pointer;
+  position: relative;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(1); /* काळ्या आयकॉनला पांढरा करण्यासाठी */
+  opacity: 0.7;
+  transition: 0.3s;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+  /* माऊस नेल्यावर लाल रंग */
+  filter: invert(20%) sepia(90%) saturate(5000%) hue-rotate(340deg); 
+}
+
+/* फ्री बुकिंगचा मजकूर */
+.form-note {
+  color: #22c55e;
+  font-weight: 600;
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* ========================================= */
+/* कॉन्टॅक्ट इन्फॉर्मेशन */
+/* ========================================= */
+.info-item { 
+  display: flex; 
+  align-items: flex-start; 
+  gap: 1rem; 
+  margin-bottom: 2rem; 
+}
+
+.info-item span { 
+  font-size: 1.5rem; 
+  background: var(--surface-color); 
+  padding: 0.7rem; 
+  border-radius: 50%; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+}
+
+.info-item p { 
+  color: var(--text-muted); 
+  line-height: 1.6; 
+  font-size: 1.05rem; 
+  margin: 0;
+}
+
+.info-item a {
+  color: var(--text-main);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.info-item a:hover {
+  color: var(--primary-red);
+}
+
+/* ========================================= */
+/* Google Map (डार्क थीम) */
+/* ========================================= */
+.map-container {
+  margin-top: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
 .map-container iframe {
   width: 100%;
   display: block;
-  /* हा कोड मॅपला डार्क थीममध्ये बदलेल */
-  filter: hue-rotate(180deg) contrast(1.2); 
-}@media (max-width: 768px) { .contact-container { grid-template-columns: 1fr; gap: 2rem; } .contact-form { padding: 2rem; } }
+  /* हा कोड मॅपला पूर्णपणे डार्क थीममध्ये बदलतो */
+  filter: invert(0%) hue-rotate(0deg) contrast(1.1); 
+}
+
+/* ========================================= */
+/* Responsive (मोबाईलसाठी) */
+/* ========================================= */
+@media (max-width: 900px) { 
+  .contact-container { 
+    grid-template-columns: 1fr; 
+    gap: 3rem; 
+  } 
+  .contact-form { 
+    padding: 2rem; 
+  } 
+}

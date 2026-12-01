@@ -22,26 +22,29 @@ function Services() {
       <div className="services-grid">
         {services.map((service, index) => (
           <div className="service-card" key={index}>
-            <div className="service-card__name">
-              <p>{service.name}</p>
-            </div>
             <div className="service-card__img">
               <img src={service.image} alt={service.name} />
+            </div>
+            
+            <div className="service-card__text">
+              <h3>{service.name}</h3>
+            </div>
+
+            {/* खालून येणारी लाल पट्टी */}
+            <div className="service-card__bar">
+              <p>{service.name}</p>
             </div>
           </div>
         ))}
 
-        {/* ५ वा बॉक्स: See More (आता इथे ॲनिमेटेड ॲरो आहे) */}
+        {/* ५ वा बॉक्स: See More (ॲरो ॲनिमेशन सह) */}
         <Link to="/all-services" className="service-card see-more-card">
           <div className="see-more-content">
-            
-            {/* हा नवीन ॲनिमेटेड ॲरो आहे */}
             <div className="arrow">
               <span></span>
               <span></span>
               <span></span>
             </div>
-
             <p>View All Services</p>
           </div>
         </Link>

@@ -1,6 +1,12 @@
+/* src/index.css */
 body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  overflow-x: hidden;
+  overflow-x: hidden; /* आडवा स्क्रोलबार येऊ नये म्हणून */
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
 }

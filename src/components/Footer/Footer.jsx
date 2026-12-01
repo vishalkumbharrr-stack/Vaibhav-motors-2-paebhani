@@ -26,7 +26,7 @@ function Footer() {
         </div>
         <div className="footer-col">
           <h4>Contact Us</h4>
-          <p>📍 Industrial Area, Nanded</p>
+          <p>📍 MIDC CORNER, NEAR, Parbhani - Basmat Rd, in front of MILK DAIRY, Madhav Nagar, Parbhani, MH 431402</p>
           <p>📞 +91 8087267039</p>
           <p>✉️ vaibhavmotors01@gmail.com</p>
           <div className="social-links">
