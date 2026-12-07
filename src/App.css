@@ -7,7 +7,7 @@
   --primary-red: #e60000;
   --primary-red-hover: #cc0000;
   --text-main: #ffffff;
-  --text-muted: #9ca3af;
+  --text-muted: #d1d5db;
   --border-color: #2a2a2a;
 }
 
@@ -67,4 +67,4 @@ section {
   section {
     padding: 3rem 4%; /* अगदी छोट्या स्क्रीनवर पॅडिंग अजून कमी */
   }
-}
+}                                                                                                                       
