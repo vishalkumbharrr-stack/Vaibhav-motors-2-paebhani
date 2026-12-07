@@ -1,73 +1,16 @@
-.how-it-works { 
-  padding: 5rem 5%; 
-  overflow: hidden; /* ॲनिमेशनमुळे स्क्रीन स्क्रोल होऊ नये म्हणून */
-}
+.how-it-works { padding: 5rem 5%; overflow: hidden; }
+.steps-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+.step { padding: 2rem; background: var(--surface-color); border-radius: 10px; border: 1px solid var(--border-color); transition: transform 0.3s, border-color 0.3s; opacity: 0; transform: translateX(100px); }
+.steps-container.visible .step { animation: slideInRight 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes slideInRight { 0% { opacity: 0; transform: translateX(100px); } 100% { opacity: 1; transform: translateX(0); } }
+.step:hover { border-color: var(--primary-red); transform: translateY(-5px); }
+.step-num { font-size: 2.5rem; font-weight: 800; color: var(--primary-red); margin-bottom: 1rem; opacity: 0.9; }
+.step h3 { margin-bottom: 0.5rem; font-size: 1.2rem; color: white; }
+.step p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
 
-.steps-container { 
-  display: grid; 
-  grid-template-columns: repeat(4, 1fr); 
-  gap: 2rem; 
-  text-align: center; 
+@media (max-width: 900px) {
+  .steps-container { grid-template-columns: repeat(2, 1fr); }
 }
-
-/* सुरुवातीला कार्ड्स उजवीकडे लपलेली असतील */
-.step { 
-  padding: 2rem; 
-  background: var(--surface-color); 
-  border-radius: 10px; 
-  border: 1px solid var(--border-color); 
-  transition: transform 0.3s, border-color 0.3s;
-  
-  /* सुरुवातीची अवस्था (लपलेली) */
-  opacity: 0;
-  transform: translateX(100px); 
-}
-
-/* जेव्हा 'visible' क्लास ॲड होईल तेव्हा ॲनिमेशन चालेल */
-.steps-container.visible .step {
-  animation: slideInRight 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-}
-
-/* उजवीकडून डावीकडे येण्याचं ॲनिमेशन */
-@keyframes slideInRight {
-  0% {
-    opacity: 0;
-    transform: translateX(100px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* माऊस नेल्यावरचा इफेक्ट */
-.step:hover {
-  border-color: var(--primary-red);
-  transform: translateY(-5px); /* ॲनिमेशन झाल्यावर हॉवर केल्यावर वर जाईल */
-}
-
-.step-num { 
-  font-size: 2.5rem; 
-  font-weight: 800; 
-  color: var(--primary-red); 
-  margin-bottom: 1rem; 
-  opacity: 0.9; 
-}
-
-.step h3 { 
-  margin-bottom: 0.5rem; 
-  font-size: 1.2rem; 
-  color: white; 
-}
-
-.step p { 
-  color: var(--text-muted); 
-  font-size: 0.9rem; 
-  line-height: 1.5; 
-}
-
-@media (max-width: 768px) { 
-  .steps-container { 
-    grid-template-columns: 1fr; 
-  } 
+@media (max-width: 600px) { 
+  .steps-container { grid-template-columns: 1fr; } 
 }

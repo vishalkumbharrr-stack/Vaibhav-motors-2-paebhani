@@ -24,7 +24,7 @@ function Home() {
         {/* <Gallery /> आणि <Contact /> इथून काढून टाकले आहेत */}
       </main>
       <Footer />
-      <FloatingWhatsApp />
+      {/* <FloatingWhatsApp /> */}
     </div>
   );
 }

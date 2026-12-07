@@ -3,15 +3,15 @@
 /* ========================================= */
 .why-us-section {
   background: var(--surface-color); 
-  padding: 6rem 5%;
-  overflow: hidden; /* ॲनिमेशनमुळे स्क्रीन स्क्रोल होऊ नये म्हणून */
+  padding: clamp(4rem, 8vw, 6rem) 5%; /* स्क्रीननुसार पॅडिंग ॲडजस्ट होईल */
+  overflow: hidden; 
 }
 
 .why-us-section .section-title {
   text-align: center;
   color: #fff;
-  margin-bottom: 5rem;
-  font-size: 2.5rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  font-size: clamp(2rem, 4vw, 2.5rem); /* मोबाईलवर फॉन्ट लहान होईल */
 }
 
 .why-us-section .section-title span {
@@ -21,7 +21,7 @@
 .features-container {
   display: flex;
   flex-direction: column;
-  gap: 6rem; 
+  gap: clamp(3rem, 6vw, 6rem); /* ओळींमधील अंतर स्क्रीननुसार बदलेल */
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -33,7 +33,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4rem;
+  gap: clamp(2rem, 4vw, 4rem);
 }
 
 /* २ रा आणि ४ था भाग उलटा (Right Image, Left Text) */
@@ -47,25 +47,25 @@
 .feature-image, 
 .feature-text {
   flex: 1;
-  opacity: 0; /* सुरुवातीला अदृश्य */
+  opacity: 0; 
   transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease-out;
-  transition-delay: var(--delay); /* React मधून आलेला डिले */
+  transition-delay: var(--delay); 
 }
 
 /* --- १ ली, ३ री ओळ (डावीकडे फोटो, उजवीकडे मजकूर) --- */
 .feature-row:nth-child(odd) .feature-image {
-  transform: translateX(-100px); /* फोटो डावीकडून येईल */
+  transform: translateX(-100px); 
 }
 .feature-row:nth-child(odd) .feature-text {
-  transform: translateX(100px); /* मजकूर उजवीकडून येईल */
+  transform: translateX(100px); 
 }
 
 /* --- २ री, ४ थी ओळ (उजवीकडे फोटो, डावीकडे मजकूर) --- */
 .feature-row:nth-child(even) .feature-image {
-  transform: translateX(100px); /* फोटो उजवीकडून येईल */
+  transform: translateX(100px); 
 }
 .feature-row:nth-child(even) .feature-text {
-  transform: translateX(-100px); /* मजकूर डावीकडून येईल */
+  transform: translateX(-100px); 
 }
 
 /* ========================================= */
@@ -73,8 +73,8 @@
 /* ========================================= */
 .features-container.visible .feature-image,
 .features-container.visible .feature-text {
-  opacity: 1; /* दिसू लागेल */
-  transform: translateX(0); /* मूळ जागी येईल (स्लाईड इफेक्ट) */
+  opacity: 1; 
+  transform: translateX(0); 
 }
 
 /* ========================================= */
@@ -84,13 +84,14 @@
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  width: 100%;
 }
 
 .feature-image img {
   width: 100%;
   height: 100%;
-  min-height: 300px;
-  max-height: 400px;
+  /* मोबाईलवर फोटो खूप मोठा किंवा लहान होऊ नये म्हणून clamp वापरलं */
+  min-height: clamp(250px, 40vh, 400px); 
   object-fit: cover;
   display: block;
   transition: transform 0.5s ease;
@@ -101,7 +102,7 @@
 }
 
 .feature-text h3 {
-  font-size: 2rem;
+  font-size: clamp(1.6rem, 3vw, 2rem); /* फॉन्ट साईज ॲडजस्ट */
   color: #fff;
   margin-bottom: 1rem;
   font-weight: 700;
@@ -122,7 +123,7 @@
 
 .feature-text p {
   color: var(--text-muted);
-  font-size: 1.1rem;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem); /* मोबाईलवर मजकूर थोडा लहान होईल */
   line-height: 1.8;
   margin-top: 1.5rem;
 }
@@ -133,7 +134,7 @@
 @media (max-width: 900px) {
   .feature-row,
   .feature-row:nth-child(even) {
-    flex-direction: column; 
+    flex-direction: column; /* मोबाईलवर फोटो वर, मजकूर खाली */
     gap: 2rem;
     text-align: center;
   }
@@ -143,19 +144,11 @@
     transform: translateX(-50%); 
   }
 
-  .features-container {
-    gap: 4rem;
+  .feature-text {
+    padding: 0 1rem; /* स्क्रीनच्या कडेला चिकटू नये म्हणून */
   }
 
-  .feature-text h3 {
-    font-size: 1.6rem;
-  }
-
-  .feature-image img {
-    min-height: 250px;
-  }
-
-  /* मोबाईलवर उजवीकडून/डावीकडून न येता, खालून वर येण्यासाठी */
+  /* मोबाईलवर उजवीकडून/डावीकडून न येता, खालून वर (Fade Up) येण्यासाठी */
   .feature-row:nth-child(odd) .feature-image,
   .feature-row:nth-child(odd) .feature-text,
   .feature-row:nth-child(even) .feature-image,

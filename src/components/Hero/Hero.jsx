@@ -1,6 +1,6 @@
 import React from 'react';
+import { Link } from 'react-router-dom'; // ⬅️ ही लाईन सर्वात महत्त्वाची आहे
 import './Hero.css';
-// व्हिडिओचं नाव engine.mp4 असल्याची खात्री करा
 import heroVideo from '../../assets/engine.mp4'; 
 
 function Hero() {
@@ -17,7 +17,7 @@ function Hero() {
         <source src={heroVideo} type="video/mp4" />
       </video>
 
-      {/* २. व्हिडिओवर काळा ग्रेडियंट (टेक्स्ट वाचता येण्यासाठी) */}
+      {/* २. व्हिडिओवर काळा ग्रेडियंट */}
       <div className="hero-overlay"></div>
 
       {/* ३. मुख्य मजकूर */}
@@ -26,7 +26,10 @@ function Hero() {
         <p>From routine maintenance to major repairs, we keep your car running smoothly and safely.</p>
         
         <div className="hero-buttons">
-          <a href="#contact" className="btn-primary">Book Your Service</a>
+          {/* ⬇️ इथे <a> ऐवजी <Link> वापरला आहे जेणेकरून ते कॉन्टॅक्ट पेजवर जाईल ⬇️ */}
+          <Link to="/contact" className="btn-primary">Book Your Service</Link>
+          
+          {/* Explore Services साठी (हे होम पेजवरच खाली स्क्रोल करेल) */}
           <a href="#services" className="btn-outline">Explore Services</a>
         </div>
 

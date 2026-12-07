@@ -1,169 +1,18 @@
-.gallery-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  background: var(--bg-color);
-  overflow: hidden;
-  position: relative;
-  padding: 2rem 0;
-}
+.gallery-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; background: var(--bg-color); overflow: hidden; position: relative; padding: 2rem 0; }
+.gallery-header { text-align: center; margin-bottom: 2rem; z-index: 50; }
+.gallery-header h2 { color: #fff; font-size: 2.5rem; margin: 0; text-transform: uppercase; }
+.gallery-header h2 span { color: var(--primary-red); }
+.gallery-header h3 { color: var(--primary-red); font-size: 1.2rem; font-weight: 400; margin-top: 0.5rem; }
 
-.gallery-header {
-  text-align: center;
-  margin-bottom: 2rem;
-  z-index: 50;
+.gallery { position: relative; width: 100%; height: 95vh; display: flex; justify-content: center; align-items: center; --d: clamp(80px, 12vmin, 110px); --f: 0.85; }
+.gallery img { position: absolute; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; pointer-events: none; }
+.gallery__item { position: absolute; width: var(--d); height: var(--d); top: 50%; left: 50%; border: solid calc(var(--d) * 0.05) #000000; border-radius: 50%; cursor: pointer; transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); filter: grayscale(0.8) brightness(0.6); overflow: hidden;
+  --angle: calc(360deg / var(--total)); --a: calc(var(--k) * var(--angle)); --tx: calc((2.5 + 0.5 * var(--f)) * var(--d)); 
+  transform: translate(-50%, -50%) rotate(var(--a)) translateX(var(--tx)) scale(var(--f)) rotateX(10deg) scaleY(1.015) rotate(calc(-1 * var(--a)));
 }
-
-.gallery-header h2 {
-  color: #fff;
-  font-size: 2.5rem;
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.gallery-header h3 {
-  color: var(--primary-red);
-  font-size: 1.2rem;
-  font-weight: 400;
-  margin-top: 0.5rem;
-}
-
-/* ========================================= */
-/* 3D Circle Gallery (मोठ्या Radius सह) */
-/* ========================================= */
-.gallery {
-  position: relative;
-  width: 100%;
-  height: 95vh; /* उंची वाढवली जेणेकरून मोठा गोल मावेल */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  
-  --d: clamp(100px, 15vmin, 150px); /* फोटोचा साईज (लहान ठेवला आहे) */
-  --f: 0.9; /* स्केल फॅक्टर */
-}
-
-.gallery img {
-  position: absolute;
-  width: 100%; 
-  height: 100%;
-  object-fit: cover; 
-  border-radius: inherit;
-}
-
-.gallery__item {
-  position: absolute;
-  width: var(--d); 
-  height: var(--d);
-  border: solid calc(va/r(--d) * 0.05) #000000;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-  filter: grayscale(0.8); 
-  
-  /* गोलाचं गणित */
-  --angle: calc(360deg / var(--total));
-  --a: calc(var(--k) * var(--angle));
-  
-  /* 
-    ⬇️ इथे गोलाचा विस्तार (Radius) ठरवला जातो. 
-    आधी 0.707 होतं, आता 2.2 केलं आहे जेणेकरून गोल खूप मोठा होईल.
-  */
-  --tx: calc((2.2 + 0.5 * var(--f)) * var(--d)); 
-  
-  transform: 
-    rotate(var(--a)) 
-    translateX(var(--tx)) 
-    scale(var(--f)) 
-    rotateX(10deg) 
-    scaleY(1.015) 
-    rotate(calc(-1 * var(--a)));
-}
-
-/* माऊस नेल्यावर कलर */
-.gallery__item:hover {
-  filter: grayscale(0);
-}
-
-/* जेव्हा फोटो सिलेक्ट होतो (मध्यभागी मोठा येतो) */
-.gallery__item.checked {
-  border-radius: 1rem;
-  transform: translate3d(0, 0, 100px) rotateX(0deg) scale(3);
-  filter: grayscale(0);
-  z-index: 100;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
-  border-color: var(--primary-red);
-}
-
-/* ========================================= */
-/* Info Panel */
-/* ========================================= */
-.info {
-  position: absolute;
-  right: 2rem; 
-  bottom: 2rem;
-  z-index: 200;
-}
-
-.info-btn {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: var(--primary-red);
-  color: whitesmoke;
-  font-size: 1.5rem;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 0 15px rgba(230, 0, 0, 0.4);
-  transition: 0.3s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.info-btn:hover {
-  transform: scale(1.1);
-  background: #cc0000;
-}
-
-.info__content {
-  position: absolute;
-  bottom: 70px; 
-  right: 0;
-  padding: 1.5rem;
-  width: 350px;
-  max-height: 50vh;
-  overflow-y: auto;
-  transform-origin: bottom right;
-  transform: scale(0);
-  background: rgba(20, 20, 20, 0.95);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  transition: 0.3s ease;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.info__content.show {
-  transform: scale(1);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.info__content p {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin-bottom: 1rem;
-}
-
-.info__content p strong {
-  color: #fff;
-}
+.gallery__item:hover { filter: grayscale(0) brightness(1); }
+.gallery__item.checked { width: 20vw; max-width: 400px; height: 20vw; max-height: 400px; border-radius: 25px; border: 2px solid var(--primary-red); filter: grayscale(0) brightness(1); z-index: 100; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9); cursor: default; transform: translate(-50%, -50%) translate3d(0, 0, 100px) rotateX(0deg) scale(1) !important; }
+.gallery__item.checked iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 8px; pointer-events: auto; }
 
 /* ========================================= */
 /* Responsive (मोबाईलसाठी) */
@@ -173,11 +22,27 @@
   .gallery-header h3 { font-size: 1rem; }
   
   .gallery { 
-    height: 60vh; 
-    --d: clamp(70px, 15vmin, 100px); /* मोबाईलवर फोटो अजून लहान */
-    --tx: calc((1.8 + 0.5 * var(--f)) * var(--d)); /* मोबाईलवर गोल थोडा कमी रुंद */
+    height: 70vh; /* उंची वाढवली */
+    --d: clamp(60px, 10vmin, 80px); 
+    --tx: calc((3.8 + 0.5 * var(--f)) * var(--d)); /* गोलाचा व्यास वाढवला जेणेकरून ते एकमेकांवर चढणार नाहीत */
   }
   
-  .info { bottom: 1rem; right: 1rem; }
-  .info__content { width: calc(100vw - 2rem); right: 0; }
+  /* ⬇️ मोबाईलवर व्हिडिओ चौकोन ऐवजी आयताकृती (Rectangle) दिसेल ⬇️ */
+  .gallery__item.checked {
+    width: 90vw;
+    height: 50vh; /* उंची कमी केली जेणेकरून व्हिडिओ व्यवस्थित बसेल */
+    max-width: none;
+    max-height: none;
+    border-width: 3px;
+    border-radius: 16px; /* कोपरे थोडे गोल */
+  }
+
+  /* ⬇️ YouTube चं UI (नाव, शेअर बटण) लपवण्यासाठी iframe ला थोडं मोठं (Zoom) केलं आहे ⬇️ */
+  .gallery__item.checked iframe {
+    width: 150%;
+    height: 150%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
 }

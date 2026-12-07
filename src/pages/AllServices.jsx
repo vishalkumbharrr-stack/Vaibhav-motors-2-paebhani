@@ -146,7 +146,7 @@ function AllServices() {
           <h3>Ready to give your car the care it deserves?</h3>
           <div className="cta-buttons">
             <Link to="/contact" className="btn-primary">Book Service</Link>
-            <a href="https://wa.me/919999999999" target="_blank" rel="noreferrer" className="btn-outline">
+            <a href="https://wa.me/918087267039" target="_blank" rel="noreferrer" className="btn-outline">
               WhatsApp Inquiry
             </a>
           </div>

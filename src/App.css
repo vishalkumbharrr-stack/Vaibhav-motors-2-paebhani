@@ -22,19 +22,22 @@ body {
   background-color: var(--bg-color);
   color: var(--text-main);
   width: 100%;
-  overflow-x: hidden; 
+  overflow-x: hidden; /* मोबाईलवर आडवा स्क्रोल येऊ नये */
 }
 
+/* मोबाईलवर सेक्शनचं पॅडिंग आपोआप कमी होईल आणि डेस्कटॉपवर जास्त राहील */
 section {
-  padding: 5rem 5%;
+  padding: clamp(3rem, 6vw, 5rem) 5%;
   width: 100%;
 }
 
+/* मोबाईलवर हेडिंगचा फॉन्ट साईज छोटा होईल जेणेकरून तो कट होणार नाही */
 .section-title {
   text-align: center;
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 5vw, 2.5rem); 
   font-weight: 700;
-  margin-bottom: 3rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
 }
 
 .section-title span { 
@@ -52,8 +55,16 @@ section {
   border: none;
   cursor: pointer;
   transition: 0.3s;
+  text-align: center;
 }
 
 .btn-primary:hover { 
   background-color: var(--primary-red-hover); 
+}
+
+/* मोबाईलसाठी थोडे एक्स्ट्रा बदल */
+@media (max-width: 480px) {
+  section {
+    padding: 3rem 4%; /* अगदी छोट्या स्क्रीनवर पॅडिंग अजून कमी */
+  }
 }

@@ -103,7 +103,7 @@ function Contact() {
               className="btn-primary"
               style={{ marginTop: '1rem' }}
             >
-              Request Appointment
+              Request Appointment On WhatsApp
             </button>
 
             <p className="form-note" style={{ color: '#22c55e', fontWeight: '600', marginTop: '1rem', textAlign: 'center' }}>

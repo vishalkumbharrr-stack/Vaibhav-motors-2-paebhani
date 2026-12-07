@@ -3,10 +3,15 @@ body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  overflow-x: hidden; /* आडवा स्क्रोलबार येऊ नये म्हणून */
+  overflow-x: hidden;
+  /* फॉन्ट मोबाईलवर जास्त स्मूथ दिसण्यासाठी */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #root {
   width: 100%;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column; /* फूटर नेहमी शेवटी राहण्यासाठी */
 }

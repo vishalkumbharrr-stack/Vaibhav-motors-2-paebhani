@@ -1,123 +1,34 @@
 .hero { 
-  height: 100vh; 
+  min-height: 100vh; /* height ऐवजी min-height वापरलं */
   display: flex; 
   align-items: center; 
-  justify-content: flex-start; /* टेक्स्ट डावीकडे */
+  justify-content: flex-start; 
   padding: 0 5%; 
   padding-top: 80px; 
   position: relative; 
-  overflow: hidden; /* जेणेकरून व्हिडिओ बाहेर जाणार नाही */
+  overflow: hidden; 
 }
+.hero-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to right, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.85) 45%, rgba(10,10,10,0.2) 100%); z-index: 1; }
 
-/* व्हिडिओ स्टाईल */
-.hero-video {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* स्क्रीन पूर्ण भरण्यासाठी */
-  z-index: 0; /* सर्वात मागे */
-}
+.hero-content { max-width: 700px; z-index: 2; text-align: left; }
+.hero-content h1 { font-size: clamp(2.5rem, 6vw, 3.8rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.5rem; color: white; }
+.hero-content h1 span { color: var(--primary-red); }
+.hero-content p { font-size: clamp(1rem, 2vw, 1.15rem); color: #d1d5db; margin-bottom: 2.5rem; line-height: 1.6; max-width: 90%; }
 
-/* काळा ग्रेडियंट ओव्हरले */
-.hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  /* तुमचा जुना ग्रेडियंट इथे वापरला आहे */
-  background: linear-gradient(to right, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.85) 45%, rgba(10,10,10,0.2) 100%);
-  z-index: 1; /* व्हिडिओच्या वर पण टेक्स्टच्या खाली */
-}
+.hero-buttons { display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+.btn-outline { background: transparent; color: white; padding: 0.8rem 2rem; border-radius: 6px; border: 1px solid #fff; text-decoration: none; font-weight: 600; transition: 0.3s; }
+.btn-outline:hover { background: white; color: black; }
 
-/* मजकूर स्टाईल */
-.hero-content { 
-  max-width: 700px; 
-  z-index: 2; /* सर्वात वर */
-  text-align: left; 
-}
+.trust-indicators { display: flex; gap: 2rem; flex-wrap: wrap; }
+.indicator { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: #d1d5db; font-weight: 500; }
 
-.hero-content h1 { 
-  font-size: 3.8rem; 
-  font-weight: 800; 
-  line-height: 1.15; 
-  margin-bottom: 1.5rem; 
-  color: white; 
-}
-
-.hero-content h1 span { 
-  color: var(--primary-red); 
-}
-
-.hero-content p { 
-  font-size: 1.15rem; 
-  color: #d1d5db; 
-  margin-bottom: 2.5rem; 
-  line-height: 1.6; 
-  max-width: 90%; 
-}
-
-.hero-buttons { 
-  display: flex; 
-  gap: 1rem; 
-  margin-bottom: 3rem; 
-}
-
-.btn-outline { 
-  background: transparent; 
-  color: white; 
-  padding: 0.8rem 2rem; 
-  border-radius: 6px; 
-  border: 1px solid #fff; 
-  text-decoration: none; 
-  font-weight: 600; 
-  transition: 0.3s; 
-}
-
-.btn-outline:hover { 
-  background: white; 
-  color: black; 
-}
-
-.trust-indicators { 
-  display: flex; 
-  gap: 2rem; 
-  flex-wrap: wrap; 
-}
-
-.indicator { 
-  display: flex; 
-  align-items: center; 
-  gap: 0.5rem; 
-  font-size: 0.95rem; 
-  color: #d1d5db; 
-  font-weight: 500; 
-}
-
-/* मोबाईल साठी */
 @media (max-width: 768px) { 
-  .hero {
-    justify-content: center; 
-  }
-  .hero-content {
-    text-align: center;
-  }
-  .hero-content p {
-    margin: 0 auto 2.5rem auto; 
-  }
-  .hero-buttons {
-    justify-content: center;
-  }
-  .trust-indicators {
-    justify-content: center;
-  }
-  .hero-content h1 { font-size: 2.8rem; } 
-  .hero-buttons { flex-direction: column; width: 100%; } 
+  .hero { justify-content: center; padding-top: 100px; }
+  .hero-content { text-align: center; }
+  .hero-content p { margin: 0 auto 2.5rem auto; }
+  .hero-buttons { justify-content: center; flex-direction: column; width: 100%; } 
   .btn-primary, .btn-outline { text-align: center; width: 100%; }
-  /* मोबाईलवर टेक्स्ट वाचता येण्यासाठी डार्क ग्रेडियंट */
-  .hero-overlay {
-    background: linear-gradient(to bottom, rgba(10,10,10,0.8) 0%, rgba(10,10,10,0.9) 100%);
-  }
+  .trust-indicators { justify-content: center; gap: 1rem; }
+  .hero-overlay { background: linear-gradient(to bottom, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.95) 100%); }
 }

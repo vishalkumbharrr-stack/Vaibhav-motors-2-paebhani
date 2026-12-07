@@ -29,13 +29,34 @@ function Footer() {
           <p>📍 MIDC CORNER, NEAR, Parbhani - Basmat Rd, in front of MILK DAIRY, Madhav Nagar, Parbhani, MH 431402</p>
           <p>📞 +91 8087267039</p>
           <p>✉️ vaibhavmotors01@gmail.com</p>
+          
+          {/* ⬇️ नवीन सोशल मीडिया इफेक्ट इथे ॲड केला आहे ⬇️ */}
           <div className="social-links">
-            <span>FB</span> <span>IG</span> <span>YT</span>
-          </div>
+  <ul>
+    <li>
+      <a className="facebook" href="https://www.facebook.com/VaibhavMotorsParbhani" target="_blank" rel="noreferrer">
+        <span></span><span></span><span></span><span></span>
+        <i className="fa fa-facebook" aria-hidden="true"></i> {/* FB आयकॉन */}
+      </a>
+    </li>
+    <li>
+      <a className="instagram" href="https://www.instagram.com/vaibhavmotors.services/" target="_blank" rel="noreferrer">
+        <span></span><span></span><span></span><span></span>
+        <i className="fa fa-instagram" aria-hidden="true"></i> {/* Insta आयकॉन */}
+      </a>
+    </li>
+    <li>
+      <a className="youtube" href="https://www.youtube.com/@vaibhav_motors_" target="_blank" rel="noreferrer">
+        <span></span><span></span><span></span><span></span>
+        <i className="fa fa-youtube-play" aria-hidden="true"></i> {/* YT आयकॉन */}
+      </a>
+    </li>
+  </ul>
+</div>
         </div>
       </div>
-      <div className="footer-bottom">
-        <p>© 2024 VAIBHAV MOTORS. All rights reserved. | Privacy Policy | Terms & Conditions</p>
+            <div className="footer-bottom">
+        <p>© 2021  VAIBHAV MOTORS. All rights reserved. | Privacy Policy | Terms & Conditions</p>
       </div>
     </footer>
   );

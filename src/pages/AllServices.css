@@ -2,31 +2,80 @@
   background: var(--bg-color);
   min-height: 100vh;
   padding-top: 100px;
+  width: 100%;
+  overflow-x: hidden;
 }
 
+/* मोबाईलवर पॅडिंग ॲडजस्ट होईल */
 .all-services-container {
-  padding: 3rem 5%;
+  padding: clamp(2rem, 4vw, 3rem) 5%; 
   max-width: 1400px;
   margin: 0 auto;
 }
 
-.page-header { margin-bottom: 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.back-btn { align-self: flex-start; color: var(--primary-red); text-decoration: none; font-weight: 600; margin-bottom: 1rem; }
-.services-subtitle { color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin-top: 1rem; }
+.page-header { 
+  margin-bottom: 2rem; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  text-align: center; 
+}
 
-.filter-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin: 2rem 0 3rem 0; }
-.filter-tab { background: var(--surface-color); color: var(--text-muted); border: 1px solid var(--border-color); padding: 0.6rem 1.5rem; border-radius: 50px; cursor: pointer; font-weight: 600; transition: 0.3s; }
-.filter-tab:hover, .filter-tab.active { background: var(--primary-red); color: #fff; border-color: var(--primary-red); }
+.back-btn { 
+  align-self: flex-start; 
+  color: var(--primary-red); 
+  text-decoration: none; 
+  font-weight: 600; 
+  margin-bottom: 1.5rem; 
+  transition: 0.3s;
+}
 
-/* All Services पेजची CSS फक्त या पेज पुरती मर्यादित केली आहे */
+.back-btn:hover { text-decoration: underline; }
+
+.services-subtitle { 
+  color: var(--text-muted); 
+  font-size: clamp(0.95rem, 2vw, 1.1rem); 
+  max-width: 700px; 
+  margin-top: 1rem; 
+  line-height: 1.6;
+}
+
+/* फिल्टर टॅब्स */
+.filter-tabs { 
+  display: flex; 
+  justify-content: center; 
+  flex-wrap: wrap; 
+  gap: 0.8rem; 
+  margin: 2rem 0 3rem 0; 
+}
+
+.filter-tab { 
+  background: var(--surface-color); 
+  color: var(--text-muted); 
+  border: 1px solid var(--border-color); 
+  padding: 0.6rem 1.2rem; 
+  border-radius: 50px; 
+  cursor: pointer; 
+  font-weight: 600; 
+  font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+  transition: 0.3s; 
+}
+
+.filter-tab:hover, .filter-tab.active { 
+  background: var(--primary-red); 
+  color: #fff; 
+  border-color: var(--primary-red); 
+}
+
+/* ग्रिड */
 .all-services-page .services-grid { 
   display: grid; 
   grid-template-columns: repeat(5, 1fr); 
-  gap: 1.5rem; 
+  gap: clamp(1rem, 2vw, 1.5rem); 
   margin-bottom: 4rem; 
 }
 
-/* ब्लर इफेक्ट फक्त All Services पेजवर */
+/* ब्लर इफेक्ट (डेस्कटॉपसाठी) */
 .all-services-page .services-grid:hover .service-card { 
   opacity: 0.3; 
   filter: blur(4px); 
@@ -91,7 +140,7 @@
   bottom: 0; 
 }
 
-/* FLOATING TEXT */
+/* FLOATING TEXT (मोबाईलवर ॲनिमेशन लपवलं आहे जेणेकरून त्रास होणार नाही) */
 .floating-text-wrapper {
   position: fixed;
   z-index: 10000;
@@ -147,25 +196,43 @@
 .cta-strip {
   background: linear-gradient(135deg, var(--surface-color) 0%, #111 100%);
   border: 1px solid var(--border-color);
-  padding: 3rem;
+  padding: clamp(2rem, 5vw, 3rem);
   border-radius: 12px;
   text-align: center;
   margin-bottom: 2rem;
 }
 
-.cta-strip h3 { color: #fff; font-size: 2rem; margin-bottom: 1.5rem; font-weight: 700; }
+.cta-strip h3 { 
+  color: #fff; 
+  font-size: clamp(1.5rem, 3vw, 2rem); 
+  margin-bottom: 1.5rem; 
+  font-weight: 700; 
+}
+
 .cta-buttons { display: flex; justify-content: center; gap: 1.5rem; }
-.cta-buttons .btn-outline { background: transparent; color: #fff; border: 1px solid #fff; padding: 0.8rem 2rem; border-radius: 6px; font-weight: 600; text-decoration: none; transition: 0.3s; }
+.cta-buttons .btn-outline { background: transparent; color: #fff; border: 1px solid #fff; padding: 0.8rem 2rem; border-radius: 6px; font-weight: 600; text-decoration: none; transition: 0.3s; text-align: center; }
 .cta-buttons .btn-outline:hover { background: #fff; color: #000; }
 
+/* ========================================= */
+/* Responsive Media Queries */
+/* ========================================= */
 @media (max-width: 1200px) { .all-services-page .services-grid { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 992px) { .all-services-page .services-grid { grid-template-columns: repeat(3, 1fr); } }
+
 @media (max-width: 850px) { 
   .all-services-page .services-grid { grid-template-columns: repeat(2, 1fr); } 
+  /* मोबाईलवर फ्लोटिंग टेक्स्ट नको */
   .floating-text-wrapper { display: none; } 
+  /* मोबाईलवर ब्लर इफेक्ट नको */
+  .all-services-page .services-grid:hover .service-card { opacity: 1; filter: none; }
 }
+
 @media (max-width: 768px) { 
-  .cta-buttons { flex-direction: column; } 
-  .cta-strip h3 { font-size: 1.5rem; } 
+  .all-services-page { padding-top: 80px; }
+  .cta-buttons { flex-direction: column; width: 100%; } 
+  .cta-buttons .btn-primary, .cta-buttons .btn-outline { width: 100%; }
 }
-@media (max-width: 500px) { .all-services-page .services-grid { grid-template-columns: 1fr; } }
+
+@media (max-width: 500px) { 
+  .all-services-page .services-grid { grid-template-columns: 1fr; } 
+}
