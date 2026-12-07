@@ -59,6 +59,7 @@ function Gallery() {
                   frameBorder="0"
                   allow="autoplay; encrypted-media"
                   allowFullScreen
+                  loading="lazy"
                 ></iframe>
               ) : (
                 <img 

@@ -13,6 +13,8 @@ function Hero() {
         muted 
         playsInline 
         className="hero-video"
+        preload="none" // ⬅️ हे ॲड करा
+        poster="/logo.png" // ⬅️ कोणताही फोटो द्या
       >
         <source src={heroVideo} type="video/mp4" />
       </video>

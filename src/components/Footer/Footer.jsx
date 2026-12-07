@@ -34,21 +34,42 @@ function Footer() {
           <div className="social-links">
   <ul>
     <li>
-      <a className="facebook" href="https://www.facebook.com/VaibhavMotorsParbhani" target="_blank" rel="noreferrer">
+      <a 
+        className="facebook" 
+        href="https://www.facebook.com/VaibhavMotorsParbhani" 
+        target="_blank" 
+        rel="noreferrer"
+        aria-label="Visit our Facebook page" // ⬅️ हे ॲड केलं आहे
+        title="Facebook"
+      >
         <span></span><span></span><span></span><span></span>
-        <i className="fa fa-facebook" aria-hidden="true"></i> {/* FB आयकॉन */}
+        <i className="fa fa-facebook" aria-hidden="true"></i>
       </a>
     </li>
     <li>
-      <a className="instagram" href="https://www.instagram.com/vaibhavmotors.services/" target="_blank" rel="noreferrer">
+      <a 
+        className="instagram" 
+        href="https://www.instagram.com/vaibhavmotors.services/" 
+        target="_blank" 
+        rel="noreferrer"
+        aria-label="Visit our Instagram page" // ⬅️ हे ॲड केलं आहे
+        title="Instagram"
+      >
         <span></span><span></span><span></span><span></span>
-        <i className="fa fa-instagram" aria-hidden="true"></i> {/* Insta आयकॉन */}
+        <i className="fa fa-instagram" aria-hidden="true"></i>
       </a>
     </li>
     <li>
-      <a className="youtube" href="https://www.youtube.com/@vaibhav_motors_" target="_blank" rel="noreferrer">
+      <a 
+        className="youtube" 
+        href="https://www.youtube.com/@vaibhav_motors_" 
+        target="_blank" 
+        rel="noreferrer"
+        aria-label="Visit our YouTube channel" // ⬅️ हे ॲड केलं आहे
+        title="YouTube"
+      >
         <span></span><span></span><span></span><span></span>
-        <i className="fa fa-youtube-play" aria-hidden="true"></i> {/* YT आयकॉन */}
+        <i className="fa fa-youtube-play" aria-hidden="true"></i>
       </a>
     </li>
   </ul>
