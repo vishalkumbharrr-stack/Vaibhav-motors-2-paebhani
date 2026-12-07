@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import './About.css';
-import aboutImg from '../../assets/Garagephoto.webp'; // तुमचा फोटो
+import aboutImg from '../../assets/Garagephoto.png'; // तुमचा फोटो
 
 function About() {
   const [isVisible, setIsVisible] = useState(false);

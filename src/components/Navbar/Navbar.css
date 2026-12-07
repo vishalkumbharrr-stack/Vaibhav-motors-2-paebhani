@@ -13,7 +13,7 @@
 .navbar.scrolled { padding: 0.8rem 5%; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); }
 
 .nav-logo { display: flex; align-items: center; gap: 15px; text-decoration: none; }
-.nav-logo-img { height: 55px; width: auto; object-fit: contain; margin: 0; }
+.nav-logo-img { height: 35px; width: auto; object-fit: contain; margin: 0; }
 .nav-logo h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: 1px; color: #fff; margin: 0; white-space: nowrap; }
 .nav-logo span { color: var(--primary-red); }
 

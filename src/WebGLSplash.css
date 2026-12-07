@@ -39,7 +39,7 @@
 
 /* लोगोची स्टाईल */
 .splash-logo {
-  height: 180px; /* लोगोचा साईज मोठा केला आहे */
+  height: 160px; /* लोगोचा साईज मोठा केला आहे */
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.3)); /* लोगोला सुंदर ग्लो इफेक्ट */
@@ -49,7 +49,7 @@
 /* लोगो हळूहळू झूम होण्याची ॲनिमेशन */
 @keyframes pulseLogo {
   0% { transform: scale(1); }
-  100% { transform: scale(1.05); }
+  100% { transform: scale(1.25); }
 }
 
 /* मोबाईलसाठी */
