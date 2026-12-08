@@ -6,7 +6,6 @@
   overflow-x: hidden;
 }
 
-/* मोबाईलवर पॅडिंग ॲडजस्ट होईल */
 .all-services-container {
   padding: clamp(2rem, 4vw, 3rem) 5%; 
   max-width: 1400px;
@@ -32,6 +31,14 @@
 
 .back-btn:hover { text-decoration: underline; }
 
+/* h1 साठी स्टाईल */
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  color: #fff;
+  margin-bottom: 1rem;
+}
+.section-title span { color: var(--primary-red); }
+
 .services-subtitle { 
   color: var(--text-muted); 
   font-size: clamp(0.95rem, 2vw, 1.1rem); 
@@ -40,7 +47,6 @@
   line-height: 1.6;
 }
 
-/* फिल्टर टॅब्स */
 .filter-tabs { 
   display: flex; 
   justify-content: center; 
@@ -67,7 +73,6 @@
   border-color: var(--primary-red); 
 }
 
-/* ग्रिड */
 .all-services-page .services-grid { 
   display: grid; 
   grid-template-columns: repeat(5, 1fr); 
@@ -75,7 +80,6 @@
   margin-bottom: 4rem; 
 }
 
-/* ब्लर इफेक्ट (डेस्कटॉपसाठी) */
 .all-services-page .services-grid:hover .service-card { 
   opacity: 0.3; 
   filter: blur(4px); 
@@ -108,9 +112,16 @@
 .all-services-page .service-card__img img { width: 100%; height: 100%; object-fit: cover; }
 
 .all-services-page .service-card__text { padding: 1rem; text-align: center; }
-.all-services-page .service-card__text h3 { color: #fff; font-size: 0.95rem; margin: 0; line-height: 1.3; }
 
-/* खालून येणारी लाल पट्टी */
+/* ⬇️ h2 साठी स्टाईल अपडेट केली आहे ⬇️ */
+.all-services-page .service-card__text h2.card-title { 
+  color: #fff; 
+  font-size: 0.95rem; 
+  margin: 0; 
+  line-height: 1.3; 
+  font-weight: 700;
+}
+
 .all-services-page .service-card__bar { 
   position: absolute; 
   left: 0; 
@@ -140,7 +151,6 @@
   bottom: 0; 
 }
 
-/* FLOATING TEXT (मोबाईलवर ॲनिमेशन लपवलं आहे जेणेकरून त्रास होणार नाही) */
 .floating-text-wrapper {
   position: fixed;
   z-index: 10000;
@@ -164,7 +174,8 @@
   100% { opacity: 1; transform: translateY(0); }
 }
 
-.floating-text-content h4 {
+/* ⬇️ h3 साठी स्टाईल अपडेट केली आहे ⬇️ */
+.floating-text-content h3 {
   color: #fff;
   font-size: 1.2rem;
   margin-bottom: 1rem;
@@ -192,7 +203,6 @@
   text-align: left;
 }
 
-/* CTA Strip */
 .cta-strip {
   background: linear-gradient(135deg, var(--surface-color) 0%, #111 100%);
   border: 1px solid var(--border-color);
@@ -202,7 +212,8 @@
   margin-bottom: 2rem;
 }
 
-.cta-strip h3 { 
+/* ⬇️ h2 साठी स्टाईल अपडेट केली आहे ⬇️ */
+.cta-strip h2.cta-title { 
   color: #fff; 
   font-size: clamp(1.5rem, 3vw, 2rem); 
   margin-bottom: 1.5rem; 
@@ -213,17 +224,12 @@
 .cta-buttons .btn-outline { background: transparent; color: #fff; border: 1px solid #fff; padding: 0.8rem 2rem; border-radius: 6px; font-weight: 600; text-decoration: none; transition: 0.3s; text-align: center; }
 .cta-buttons .btn-outline:hover { background: #fff; color: #000; }
 
-/* ========================================= */
-/* Responsive Media Queries */
-/* ========================================= */
 @media (max-width: 1200px) { .all-services-page .services-grid { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 992px) { .all-services-page .services-grid { grid-template-columns: repeat(3, 1fr); } }
 
 @media (max-width: 850px) { 
   .all-services-page .services-grid { grid-template-columns: repeat(2, 1fr); } 
-  /* मोबाईलवर फ्लोटिंग टेक्स्ट नको */
   .floating-text-wrapper { display: none; } 
-  /* मोबाईलवर ब्लर इफेक्ट नको */
   .all-services-page .services-grid:hover .service-card { opacity: 1; filter: none; }
 }
 

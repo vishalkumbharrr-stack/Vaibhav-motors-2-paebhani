@@ -14,8 +14,10 @@
 
 .nav-logo { display: flex; align-items: center; gap: 15px; text-decoration: none; }
 .nav-logo-img { height: 35px; width: auto; object-fit: contain; margin: 0; }
-.nav-logo h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: 1px; color: #fff; margin: 0; white-space: nowrap; }
-.nav-logo span { color: var(--primary-red); }
+
+/* ⬇️ इथे h2 चं .nav-logo-text केलं आहे ⬇️ */
+.nav-logo .nav-logo-text { font-size: 1.7rem; font-weight: 800; letter-spacing: 1px; color: #fff; margin: 0; white-space: nowrap; }
+.nav-logo .nav-logo-text span { color: var(--primary-red); }
 
 .nav-links { display: flex; list-style: none; gap: 2.5rem; margin: 0; padding: 0; }
 .nav-links a { color: var(--text-main); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.3s ease; }
@@ -26,12 +28,17 @@
 .nav-wa { color: #25D366; display: flex; align-items: center; justify-content: center; transition: transform 0.3s ease; }
 .nav-wa:hover { transform: scale(1.1); }
 
-/* मोबाईल मेनू आयकॉन (डिफॉल्ट लपलेला) */
-.mobile-menu-btn { display: none; font-size: 2rem; color: white; cursor: pointer; }
+.mobile-menu-btn { 
+  display: none; 
+  font-size: 2rem; 
+  color: white; 
+  cursor: pointer; 
+  background: transparent; 
+  border: none;            
+  padding: 0;
+  outline: none;
+}
 
-/* ========================================= */
-/* Responsive (Mobile & Tablet) */
-/* ========================================= */
 @media (max-width: 1100px) { 
   .mobile-menu-btn { display: block; }
   .nav-actions .nav-btn { display: none; }
@@ -52,8 +59,8 @@
 
   .nav-links.active { left: 0; }
   
-  /* ⬇️ इथे लोगो आणि नावाचा साईज कमी केला आहे ⬇️ */
   .nav-logo-img { height: 35px; } 
-  .nav-logo h2 { font-size: 1.1rem; }
+  /* ⬇️ मोबाईलसाठी पण .nav-logo-text केलं आहे ⬇️ */
+  .nav-logo .nav-logo-text { font-size: 1.1rem; }
   .nav-logo { gap: 8px; }
 }

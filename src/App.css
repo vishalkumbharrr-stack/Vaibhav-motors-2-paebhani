@@ -22,16 +22,14 @@ body {
   background-color: var(--bg-color);
   color: var(--text-main);
   width: 100%;
-  overflow-x: hidden; /* मोबाईलवर आडवा स्क्रोल येऊ नये */
+  overflow-x: hidden;
 }
 
-/* मोबाईलवर सेक्शनचं पॅडिंग आपोआप कमी होईल आणि डेस्कटॉपवर जास्त राहील */
 section {
   padding: clamp(3rem, 6vw, 5rem) 5%;
   width: 100%;
 }
 
-/* मोबाईलवर हेडिंगचा फॉन्ट साईज छोटा होईल जेणेकरून तो कट होणार नाही */
 .section-title {
   text-align: center;
   font-size: clamp(2rem, 5vw, 2.5rem); 
@@ -62,9 +60,8 @@ section {
   background-color: var(--primary-red-hover); 
 }
 
-/* मोबाईलसाठी थोडे एक्स्ट्रा बदल */
 @media (max-width: 480px) {
   section {
-    padding: 3rem 4%; /* अगदी छोट्या स्क्रीनवर पॅडिंग अजून कमी */
+    padding: 3rem 4%; 
   }
-}                                                                                                                       
+}

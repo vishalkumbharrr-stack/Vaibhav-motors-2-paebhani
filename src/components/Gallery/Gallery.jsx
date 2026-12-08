@@ -29,15 +29,14 @@ function Gallery() {
     { id: 22, youtubeId: "dOVm3EYj-8Y" },
     { id: 23, youtubeId: "xSDv-GSwdJ0" },
     { id: 24, youtubeId: "Et4_n620M-A" },
-    
-
   ];
 
   return (
     <div className="gallery-wrapper">
       <div className="gallery-header">
-        <h2>Our Work<span> Gallery</span> </h2>
-        <h3>Straight from the workshop</h3>
+        {/* ⬇️ इथे h1 आणि p वापरलं आहे ⬇️ */}
+        <h1 className="section-title">Our Work <span>Gallery</span></h1>
+        <p className="gallery-subtitle">Straight from the workshop</p>
       </div>
 
       <section className="gallery">
@@ -53,7 +52,6 @@ function Gallery() {
             >
               {isSelected ? (
                 <iframe 
-                  // autoplay=1 आणि mute=0 मुळे आवाजासह सुरू होईल
                   src={`https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&mute=0&controls=1&rel=0&playsinline=1`}
                   title="YouTube video player"
                   frameBorder="0"
