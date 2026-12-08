@@ -34,20 +34,19 @@ function Gallery() {
   return (
     <div className="gallery-wrapper">
       <div className="gallery-header">
-        {/* ⬇️ इथे h1 आणि p वापरलं आहे ⬇️ */}
         <h1 className="section-title">Our Work <span>Gallery</span></h1>
         <p className="gallery-subtitle">Straight from the workshop</p>
       </div>
 
-      <section className="gallery">
+      {/* ⬇️ आता हा साधा ग्रिड आहे ⬇️ */}
+      <div className="gallery-grid">
         {mediaItems.map((item, index) => {
           const isSelected = selectedIndex === index;
           
           return (
             <div
               key={index}
-              className={`gallery__item ${isSelected ? 'checked' : ''}`}
-              style={{ '--k': index, '--total': mediaItems.length }}
+              className={`gallery-item ${isSelected ? 'checked' : ''}`}
               onClick={() => setSelectedIndex(index)}
             >
               {isSelected ? (
@@ -63,12 +62,13 @@ function Gallery() {
                 <img 
                   src={`https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`} 
                   alt="Video Thumbnail" 
+                  loading="lazy"
                 />
               )}
             </div>
           );
         })}
-      </section>
+      </div>
     </div>
   );
 }
